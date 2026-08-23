@@ -1,49 +1,54 @@
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions
+from locators import RegisterPageLocators
+from locators import MainPageLocators
+from locators import LoginPageLocators
+from data import TestUser
+from urls import Links
 
-def test_signin_from_main_page(driver):
-    driver.find_element(By.XPATH, "//button[text()='Войти в аккаунт']").click()
+class TestSignIn:
+    def test_signin_from_main_page(self, driver):
+        driver.find_element(*MainPageLocators.LOGIN_BUTTON_MAIN).click()
 
-    driver.find_element(By.XPATH, "//div[label[text()='Email']]/input").send_keys('Maria_Sintsova_47@yandex.ru')
-    driver.find_element(By.CSS_SELECTOR, "input[type='password']").send_keys('12345678')
+        driver.find_element(*RegisterPageLocators.EMAIL_INPUT).send_keys(TestUser.EMAIL)
+        driver.find_element(*RegisterPageLocators.PASSWORD_INPUT).send_keys(TestUser.PASSWORD)
 
-    driver.find_element(By.XPATH, "//button[text()='Войти']").click()
+        driver.find_element(*RegisterPageLocators.SUBMIT_BUTTON).click()
 
-    WebDriverWait(driver, 10).until(expected_conditions.url_to_be("https://stellarburgers.education-services.ru/"))
-    assert driver.current_url == 'https://stellarburgers.education-services.ru/'
+        WebDriverWait(driver, 10).until(expected_conditions.url_to_be(Links.MAIN_URL))
+        assert driver.current_url == Links.MAIN_URL
 
-def test_signin_from_profile(driver):
-    driver.find_element(By.CSS_SELECTOR, "a[href='/account']").click()
-    driver.find_element(By.XPATH, "//div[label[text()='Email']]/input").send_keys('Maria_Sintsova_47@yandex.ru')
+    def test_signin_from_profile(self, driver):
+        driver.find_element(*MainPageLocators.PROFILE_BUTTON).click()
+        driver.find_element(*RegisterPageLocators.EMAIL_INPUT).send_keys(TestUser.EMAIL)
+        driver.find_element(*RegisterPageLocators.PASSWORD_INPUT).send_keys(TestUser.PASSWORD)
+        driver.find_element(*RegisterPageLocators.SUBMIT_BUTTON).click()
 
-    driver.find_element(By.CSS_SELECTOR, "input[type='password']").send_keys('12345678')
-    driver.find_element(By.XPATH, "//button[text()='Войти']").click()
+        WebDriverWait(driver, 10).until(expected_conditions.url_to_be(Links.MAIN_URL))
+        assert driver.current_url == Links.MAIN_URL
 
-    WebDriverWait(driver, 10).until(expected_conditions.url_to_be("https://stellarburgers.education-services.ru/"))
-    assert driver.current_url == 'https://stellarburgers.education-services.ru/'
+    def signin_from_registration_form(self, driver):
+        driver.find_element(*MainPageLocators.PROFILE_BUTTON).click()
+        driver.find_element(*RegisterPageLocators.REGISTER_LINK).click()
+        driver.find_element(*RegisterPageLocators.LOGIN_BUTTON).click()
 
-def signin_from_registration_form(driver):
-    driver.find_element(By.CSS_SELECTOR, "a[href='/account']").click()
-    driver.find_element(By.CSS_SELECTOR, "a[href='/register']").click()
-    driver.find_element(By.CSS_SELECTOR, "a[href='/login']").click()
+        driver.find_element(*RegisterPageLocators.EMAIL_INPUT).send_keys(TestUser.EMAIL)
+        driver.find_element(*RegisterPageLocators.PASSWORD_INPUT).send_keys(TestUser.PASSWORD)
+        driver.find_element(*RegisterPageLocators.SUBMIT_BUTTON).click()
 
-    driver.find_element(By.XPATH, "//div[label[text()='Email']]/input").send_keys('Maria_Sintsova_47@yandex.ru')
-    driver.find_element(By.CSS_SELECTOR, "input[type='password']").send_keys('12345678')
-    driver.find_element(By.XPATH, "//button[text()='Войти']").click()
+        WebDriverWait(driver, 10).until(expected_conditions.url_to_be(Links.MAIN_URL))
+        assert driver.current_url == Links.MAIN_URL
 
-    WebDriverWait(driver, 10).until(expected_conditions.url_to_be("https://stellarburgers.education-services.ru/"))
-    assert driver.current_url == 'https://stellarburgers.education-services.ru/'
+    def signin_from_password_recovery_form(self, driver):
+        driver.find_element(*MainPageLocators.LOGIN_BUTTON_MAIN).click()
+        driver.find_element(*LoginPageLocators.PASSWORD_RECOVERY).click()
+        driver.find_element(*RegisterPageLocators.LOGIN_BUTTON).click()
 
-def signin_from_password_recovery_form(driver):
-    driver.find_element(By.XPATH, "//button[text()='Войти в аккаунт']").click()
-    driver.find_element(By.CSS_SELECTOR, "a[href='/forgot-password']").click()
-    driver.find_element(By.CSS_SELECTOR, "a[href='/login']").click()
-
-    driver.find_element(By.XPATH, "//div[label[text()='Email']]/input").send_keys('Maria_Sintsova_47@yandex.ru')
-    driver.find_element(By.CSS_SELECTOR, "input[type='password']").send_keys('12345678')
+        driver.find_element(*RegisterPageLocators.EMAIL_INPUT).send_keys(TestUser.EMAIL)
+        driver.find_element(*RegisterPageLocators.PASSWORD_INPUT).send_keys(TestUser.PASSWORD)
     
-    driver.find_element(By.XPATH, "//button[text()='Войти']").click()
+        driver.find_element(*RegisterPageLocators.SUBMIT_BUTTON).click()
 
-    WebDriverWait(driver, 10).until(expected_conditions.url_to_be("https://stellarburgers.education-services.ru/"))
-    assert driver.current_url == 'https://stellarburgers.education-services.ru/'    
+        WebDriverWait(driver, 10).until(expected_conditions.url_to_be(Links.MAIN_URL))
+        assert driver.current_url == Links.MAIN_URL
